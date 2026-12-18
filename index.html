@@ -1,0 +1,943 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameTime | Gaming Time Optimizer</title>
+
+<style>
+:root {
+    --bg: #0b0b16;
+    --panel: #151528;
+    --panel2: #1c1c34;
+    --purple: #9166ff;
+    --purple2: #7045e8;
+    --text: #f5f3ff;
+    --muted: #9998b5;
+    --green: #48d6a0;
+    --red: #ff6b80;
+    --border: #30304b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, Arial, sans-serif;
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 28px 22px 55px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span { color: var(--purple); }
+
+.status {
+    color: var(--green);
+    font-size: 13px;
+    background: #15352e;
+    padding: 9px 14px;
+    border-radius: 20px;
+}
+
+.hero {
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: linear-gradient(120deg, #211b43, #151528 70%);
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin: 0 0 10px;
+}
+
+.hero p {
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.6;
+}
+
+.section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 23px;
+    margin-bottom: 23px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 19px;
+    margin: 0;
+}
+
+h3 { margin-top: 0; }
+
+.small {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+input, select {
+    background: var(--panel2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 11px;
+    border-radius: 8px;
+    width: 100%;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: var(--purple);
+}
+
+label {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.time-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.game-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+    margin-bottom: 20px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    padding: 11px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    color: white;
+    background: var(--purple2);
+    transition: .2s;
+}
+
+button:hover {
+    filter: brightness(1.18);
+    transform: translateY(-1px);
+}
+
+button.secondary {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+}
+
+button.danger {
+    background: #512331;
+    color: #ff9eaa;
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.game-list {
+    display: grid;
+    gap: 10px;
+}
+
+.game-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 12px;
+    align-items: center;
+    background: var(--panel2);
+    padding: 13px;
+    border-radius: 10px;
+}
+
+.game-name { font-weight: 700; }
+
+.priority {
+    color: #c0aaff;
+    font-size: 13px;
+}
+
+.duration {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.controls {
+    display: flex;
+    gap: 7px;
+}
+
+.controls button {
+    padding: 7px 10px;
+    font-size: 12px;
+}
+
+.run-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.run-area p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.run-button {
+    background: linear-gradient(100deg, var(--purple2), #a45bff);
+    padding: 14px 24px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 23px;
+}
+
+.stat {
+    padding: 19px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.stat p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0 0 12px;
+}
+
+.stat strong {
+    font-size: 25px;
+}
+
+.results {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.algorithm {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 19px;
+}
+
+.algorithm.best {
+    border-color: var(--green);
+    box-shadow: 0 0 15px #48d6a01b;
+}
+
+.algorithm h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.algorithm .description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+    min-height: 38px;
+}
+
+.algorithm-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 18px 0;
+}
+
+.metric {
+    background: #111122;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.metric span {
+    color: var(--muted);
+    display: block;
+    font-size: 10px;
+    margin-bottom: 6px;
+}
+
+.metric strong { font-size: 16px; }
+
+.game-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.tag {
+    background: #30264f;
+    color: #d5c5ff;
+    border-radius: 20px;
+    padding: 6px 10px;
+    font-size: 11px;
+}
+
+.empty {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.complexity-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.complexity-table th,
+.complexity-table td {
+    text-align: left;
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.complexity-table th {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.complexity-table td { color: #e2dfff; }
+
+.recommendation {
+    border: 1px solid #3b755f;
+    background: #142c28;
+    border-radius: 13px;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.recommendation h3 {
+    color: var(--green);
+    margin-bottom: 8px;
+}
+
+.recommendation p {
+    color: #c2d9d0;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.bar-track {
+    height: 8px;
+    background: #30304b;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.bar-fill {
+    height: 100%;
+    background: var(--purple);
+    border-radius: 10px;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+@media(max-width: 750px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .results { grid-template-columns: 1fr; }
+    .game-form { grid-template-columns: 1fr 1fr; }
+    .game-row { grid-template-columns: 1fr 1fr; }
+    .time-box { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 450px) {
+    .hero h1 { font-size: 25px; }
+    .algorithm-metrics { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <div class="logo">GAME<span>TIME</span></div>
+    <div class="status">● Optimization System Online</div>
+</header>
+
+<section class="hero">
+    <h1>Gaming Time Optimizer</h1>
+    <p>
+        Manage your game library, set your available gaming time,
+        and compare four algorithms to find the best gaming schedule.
+    </p>
+</section>
+
+<section class="section">
+    <div class="section-heading">
+        <h2>01 / Time Configuration</h2>
+        <span class="small">Set your gaming limit</span>
+    </div>
+
+    <div class="time-box">
+        <div>
+            <label>Available Gaming Time (hours)</label>
+            <input id="availableTime" type="number" min="0.5"
+                   max="24" step="0.5" value="5">
+        </div>
+        <div>
+            <label>Optimization Objective</label>
+            <select id="objective">
+                <option value="priority">Maximize Total Priority</option>
+                <option value="ratio">Maximize Priority per Hour</option>
+            </select>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-heading">
+        <h2>02 / Game Library</h2>
+        <span class="small" id="gameCount">0 games added</span>
+    </div>
+
+    <div class="game-form">
+        <div>
+            <label>Game Name</label>
+            <input id="gameName" placeholder="e.g. Minecraft">
+        </div>
+        <div>
+            <label>Priority (1–10)</label>
+            <input id="gamePriority" type="number" min="1"
+                   max="10" value="8">
+        </div>
+        <div>
+            <label>Duration (hours)</label>
+            <input id="gameDuration" type="number" min="0.5"
+                   max="24" step="0.5" value="1">
+        </div>
+        <button id="addButton" onclick="addGame()">+ Add Game</button>
+    </div>
+
+    <div class="game-list" id="gameList"></div>
+</section>
+
+<section class="section">
+    <div class="run-area">
+        <div>
+            <h2>03 / Algorithm Analysis</h2>
+            <p>Run all four algorithms using the same game data and time limit.</p>
+        </div>
+        <button class="run-button" onclick="runAlgorithms()">
+            Run Comparison →
+        </button>
+    </div>
+</section>
+
+<div id="output" hidden>
+
+    <div class="stats">
+        <div class="stat">
+            <p>Available Time</p>
+            <strong id="statAvailable">0h</strong>
+        </div>
+        <div class="stat">
+            <p>Games in Library</p>
+            <strong id="statGames">0</strong>
+        </div>
+        <div class="stat">
+            <p>Best Priority Score</p>
+            <strong id="statScore">0</strong>
+        </div>
+        <div class="stat">
+            <p>Recommended Algorithm</p>
+            <strong id="statBest" style="font-size:17px">-</strong>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="section-heading">
+            <h2>04 / Algorithm Results</h2>
+            <span class="small">Performance comparison</span>
+        </div>
+        <div class="results" id="results"></div>
+    </section>
+
+    <section class="section">
+        <h2>05 / Algorithm Complexity</h2>
+        <p class="small">Time and space requirements for each method.</p>
+
+        <div style="overflow-x:auto">
+        <table class="complexity-table">
+            <thead>
+                <tr>
+                    <th>Algorithm</th>
+                    <th>Time Complexity</th>
+                    <th>Space Complexity</th>
+                    <th>Main Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Greedy</td>
+                    <td>O(n log n)</td>
+                    <td>O(n)</td>
+                    <td>Priority-to-time ratio</td>
+                </tr>
+                <tr>
+                    <td>Dynamic Programming</td>
+                    <td>O(nT)</td>
+                    <td>O(nT)</td>
+                    <td>Optimal selection</td>
+                </tr>
+                <tr>
+                    <td>Sorting</td>
+                    <td>O(n log n)</td>
+                    <td>O(n)</td>
+                    <td>Priority ranking</td>
+                </tr>
+                <tr>
+                    <td>Divide and Conquer</td>
+                    <td>O(2ⁿ)</td>
+                    <td>O(n)</td>
+                    <td>Recursive search</td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+        <p class="small">
+            n = number of games. T = available time in 30-minute units.
+            Divide and Conquer uses exhaustive recursive search.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2>06 / Final Recommendation</h2>
+        <div class="recommendation" id="recommendation"></div>
+    </section>
+</div>
+
+<footer>GAMETIME · Algorithm-Based Gaming Schedule Optimizer</footer>
+</div>
+
+<script>
+let games = [
+    { id: 1, name: "Minecraft", priority: 9, duration: 2 },
+    { id: 2, name: "Valorant", priority: 8, duration: 1.5 },
+    { id: 3, name: "Genshin Impact", priority: 7, duration: 2 },
+    { id: 4, name: "Stardew Valley", priority: 6, duration: 1 },
+    { id: 5, name: "Roblox", priority: 5, duration: 1.5 }
+];
+
+let nextId = 6;
+let editingId = null;
+let lastResults = [];
+
+function renderGames() {
+    const list = document.getElementById("gameList");
+    document.getElementById("gameCount").textContent =
+        `${games.length} games added`;
+
+    if (!games.length) {
+        list.innerHTML = '<p class="empty">No games added yet. Add a game to begin.</p>';
+        return;
+    }
+
+    list.innerHTML = games.map(game => `
+        <div class="game-row">
+            <div class="game-name">${escapeHTML(game.name)}</div>
+            <div class="priority">Priority: ${game.priority}/10</div>
+            <div class="duration">${game.duration} hours</div>
+            <div class="controls">
+                <button class="secondary" onclick="editGame(${game.id})">Edit</button>
+                <button class="danger" onclick="deleteGame(${game.id})">×</button>
+            </div>
+        </div>
+    `).join("");
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;",
+        '"': "&quot;", "'": "&#039;"
+    })[char]);
+}
+
+function addGame() {
+    const name = document.getElementById("gameName").value.trim();
+    const priority = Number(document.getElementById("gamePriority").value);
+    const duration = Number(document.getElementById("gameDuration").value);
+
+    if (!name || priority < 1 || priority > 10 ||
+        !Number.isInteger(priority) || duration <= 0 ||
+        !Number.isFinite(duration)) {
+        alert("Enter a game name, a priority from 1–10, and a valid duration.");
+        return;
+    }
+
+    if (editingId !== null) {
+        const game = games.find(g => g.id === editingId);
+        game.name = name;
+        game.priority = priority;
+        game.duration = duration;
+        editingId = null;
+        document.getElementById("addButton").textContent = "+ Add Game";
+    } else {
+        games.push({
+            id: nextId++,
+            name,
+            priority,
+            duration
+        });
+    }
+
+    document.getElementById("gameName").value = "";
+    renderGames();
+}
+
+function editGame(id) {
+    const game = games.find(g => g.id === id);
+    document.getElementById("gameName").value = game.name;
+    document.getElementById("gamePriority").value = game.priority;
+    document.getElementById("gameDuration").value = game.duration;
+    editingId = id;
+    document.getElementById("addButton").textContent = "Save Changes";
+    document.getElementById("gameName").focus();
+}
+
+function deleteGame(id) {
+    games = games.filter(g => g.id !== id);
+    if (editingId === id) {
+        editingId = null;
+        document.getElementById("addButton").textContent = "+ Add Game";
+    }
+    renderGames();
+}
+
+function getCapacity() {
+    const hours = Number(document.getElementById("availableTime").value);
+    if (!Number.isFinite(hours) || hours <= 0 || hours > 24) {
+        alert("Available time must be more than 0 and no more than 24 hours.");
+        return null;
+    }
+    return Math.floor(hours * 2 + 1e-9);
+}
+
+function getUnits(game) {
+    return Math.ceil(game.duration * 2 - 1e-9);
+}
+
+function makeResult(name, description, selected, complexity) {
+    const duration = selected.reduce((s, g) => s + g.duration, 0);
+    const score = selected.reduce((s, g) => s + g.priority, 0);
+    const ratio = duration ? score / duration : 0;
+    const available = Number(document.getElementById("availableTime").value);
+
+    return {
+        name, description, selected, duration, score, ratio,
+        remaining: Math.max(0, available - duration),
+        complexity
+    };
+}
+
+// GREEDY: Select games by priority-to-time ratio.
+function greedyAlgorithm(capacity) {
+    const sorted = [...games].sort((a, b) =>
+        (b.priority / getUnits(b)) - (a.priority / getUnits(a))
+    );
+
+    let remaining = capacity;
+    const selected = [];
+
+    for (const game of sorted) {
+        const cost = getUnits(game);
+        if (cost <= remaining) {
+            selected.push(game);
+            remaining -= cost;
+        }
+    }
+
+    return makeResult(
+        "Greedy Algorithm",
+        "Chooses games with the highest priority-to-time ratio first. It is fast, but a locally best choice may not give the globally best combination.",
+        selected,
+        "O(n log n)"
+    );
+}
+
+// DYNAMIC PROGRAMMING: 0/1 knapsack optimization.
+function dpAlgorithm(capacity) {
+    const n = games.length;
+    const dp = Array.from({length: n + 1},
+        () => Array(capacity + 1).fill(0));
+
+    for (let i = 1; i <= n; i++) {
+        const game = games[i - 1];
+        const cost = getUnits(game);
+
+        for (let t = 0; t <= capacity; t++) {
+            dp[i][t] = dp[i - 1][t];
+
+            if (cost <= t) {
+                dp[i][t] = Math.max(
+                    dp[i][t],
+                    dp[i - 1][t - cost] + game.priority
+                );
+            }
+        }
+    }
+
+    let t = capacity;
+    const selected = [];
+
+    for (let i = n; i > 0; i--) {
+        if (dp[i][t] !== dp[i - 1][t]) {
+            const game = games[i - 1];
+            selected.push(game);
+            t -= getUnits(game);
+        }
+    }
+
+    selected.reverse();
+
+    return makeResult(
+        "Dynamic Programming",
+        "Checks combinations using a time-based table to maximize the total priority score without exceeding the available time.",
+        selected,
+        "O(nT)"
+    );
+}
+
+// SORTING: Rank by priority, then choose in that order.
+function sortingAlgorithm(capacity) {
+    const sorted = [...games].sort((a, b) =>
+        b.priority - a.priority ||
+        a.duration - b.duration
+    );
+
+    let remaining = capacity;
+    const selected = [];
+
+    for (const game of sorted) {
+        const cost = getUnits(game);
+        if (cost <= remaining) {
+            selected.push(game);
+            remaining -= cost;
+        }
+    }
+
+    return makeResult(
+        "Sorting Algorithm",
+        "Ranks games from highest to lowest priority, then adds games in that order while time is available.",
+        selected,
+        "O(n log n)"
+    );
+}
+
+// DIVIDE AND CONQUER: Exhaustively explore include/exclude choices.
+function divideConquerAlgorithm(capacity) {
+    let bestScore = -1;
+    let bestSelection = [];
+    const n = games.length;
+
+    function search(index, remaining, score, chosen) {
+        if (index === n) {
+            if (score > bestScore) {
+                bestScore = score;
+                bestSelection = [...chosen];
+            }
+            return;
+        }
+
+        // Explore excluding the current game.
+        search(index + 1, remaining, score, chosen);
+
+        // Explore including the current game.
+        const game = games[index];
+        const cost = getUnits(game);
+
+        if (cost <= remaining) {
+            chosen.push(game);
+            search(index + 1, remaining - cost,
+                   score + game.priority, chosen);
+            chosen.pop();
+        }
+    }
+
+    search(0, capacity, 0, []);
+
+    return makeResult(
+        "Divide and Conquer",
+        "Splits the decision into include-or-exclude branches and explores every valid combination to find the highest priority score.",
+        bestSelection,
+        "O(2ⁿ)"
+    );
+}
+
+function runAlgorithms() {
+    if (!games.length) {
+        alert("Please add at least one game.");
+        return;
+    }
+
+    const capacity = getCapacity();
+    if (capacity === null) return;
+
+    const objective = document.getElementById("objective").value;
+
+    lastResults = [
+        greedyAlgorithm(capacity),
+        dpAlgorithm(capacity),
+        sortingAlgorithm(capacity),
+        divideConquerAlgorithm(capacity)
+    ];
+
+    const ranked = [...lastResults].sort((a, b) => {
+        if (objective === "ratio") {
+            return b.ratio - a.ratio || b.score - a.score;
+        }
+        return b.score - a.score ||
+               b.ratio - a.ratio;
+    });
+
+    const best = ranked[0];
+
+    document.getElementById("output").hidden = false;
+    document.getElementById("statAvailable").textContent =
+        Number(document.getElementById("availableTime").value) + "h";
+    document.getElementById("statGames").textContent = games.length;
+    document.getElementById("statScore").textContent = best.score;
+    document.getElementById("statBest").textContent =
+        best.name.replace(" Algorithm", "");
+
+    renderResults(best, objective);
+    document.getElementById("output").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function renderResults(best, objective) {
+    const results = document.getElementById("results");
+
+    results.innerHTML = lastResults.map(result => {
+        const isBest = result.name === best.name;
+        const percent = Math.min(
+            100,
+            result.duration /
+            Number(document.getElementById("availableTime").value) * 100
+        );
+
+        return `
+        <div class="algorithm ${isBest ? "best" : ""}">
+            <div style="display:flex;justify-content:space-between;gap:8px">
+                <h3>${result.name}</h3>
+                ${isBest ? '<span style="color:var(--green);font-size:11px">BEST RESULT</span>' : ""}
+            </div>
+            <div class="description">${result.description}</div>
+
+            <div class="algorithm-metrics">
+                <div class="metric">
+                    <span>Priority Score</span>
+                    <strong>${result.score}</strong>
+                </div>
+                <div class="metric">
+                    <span>Time Used</span>
+                    <strong>${result.duration.toFixed(1)}h</strong>
+                </div>
+                <div class="metric">
+                    <span>Time Left</span>
+                    <strong>${result.remaining.toFixed(1)}h</strong>
+                </div>
+            </div>
+
+            <div class="small">Gaming time utilization</div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width:${percent}%"></div>
+            </div>
+
+            <div class="small" style="margin-top:17px">Selected Games</div>
+            <div class="game-tags">
+                ${result.selected.length
+                    ? result.selected.map(g =>
+                        `<span class="tag">${escapeHTML(g.name)}</span>`
+                      ).join("")
+                    : '<span class="empty">No games selected</span>'}
+            </div>
+
+            <div class="small" style="margin-top:16px">
+                Priority per hour: ${result.ratio.toFixed(2)}
+                · Complexity: ${result.complexity}
+            </div>
+        </div>`;
+    }).join("");
+
+    const objectiveText = objective === "ratio"
+        ? "highest priority score per hour"
+        : "highest total priority score";
+
+    document.getElementById("recommendation").innerHTML = `
+        <h3>Recommended: ${best.name}</h3>
+        <p>
+            Based on the selected objective, ${best.name} gives the
+            ${objectiveText} among the four tested methods.
+            It selects ${best.selected.length} game(s), uses
+            ${best.duration.toFixed(1)} hours, and achieves a total
+            priority score of ${best.score}.
+        </p>
+        <p>
+            <strong>Why this matters:</strong>
+            Dynamic Programming is generally the strongest choice
+            when the goal is to find the optimal combination by total
+            priority. Divide and Conquer can also find an optimal
+            combination here, but its exhaustive search becomes much
+            slower as the number of games increases.
+        </p>
+    `;
+}
+
+renderGames();
+</script>
+</body>
+</html>
